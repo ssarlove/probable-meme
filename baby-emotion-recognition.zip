@@ -1,0 +1,68 @@
+BABY EMOTION RECOGNITION REPOSITORY SETUP
+==========================================
+
+STEP 1: Create these folders
+-----------------------------
+mkdir -p baby-emotion-recognition
+cd baby-emotion-recognition
+
+mkdir -p src/models
+mkdir -p src/preprocessing
+mkdir -p src/training
+mkdir -p src/inference
+
+mkdir -p scripts
+
+mkdir -p data/audio/train/{hungry,burping,belly_pain,discomfort,tired,lonely,cold_hot,scared}
+mkdir -p data/audio/val/{hungry,burping,belly_pain,discomfort,tired,lonely,cold_hot,scared}
+mkdir -p data/audio/test/{hungry,burping,belly_pain,discomfort,tired,lonely,cold_hot,scared}
+
+mkdir -p data/images/train/{happy,sad,angry,fear,surprise,disgust,neutral}
+mkdir -p data/images/val/{happy,sad,angry,fear,surprise,disgust,neutral}
+mkdir -p data/images/test/{happy,sad,angry,fear,surprise,disgust,neutral}
+
+mkdir -p models
+mkdir -p logs
+
+touch src/__init__.py
+touch src/models/__init__.py
+touch src/preprocessing/__init__.py
+touch src/training/__init__.py
+touch src/inference/__init__.py
+
+
+STEP 2: Copy all the code files from the artifacts
+---------------------------------------------------
+Go back to Claude and copy each artifact (File 1-15) into the correct location:
+
+1. README.md → root folder
+2. requirements.txt → root folder
+3. setup.py → root folder
+4. config.yaml → root folder
+5. .gitignore → root folder
+6. LICENSE → root folder
+7. cry_model.py → src/models/
+8. And so on...
+
+
+STEP 3: Install dependencies
+-----------------------------
+pip install -r requirements.txt
+
+
+STEP 4: Add your data
+---------------------
+Put your baby cry audio files in:
+- data/audio/train/hungry/ (70% of hungry sounds)
+- data/audio/train/burping/ (70% of burping sounds)
+- data/audio/val/hungry/ (15% of hungry sounds)
+- data/audio/test/hungry/ (15% of hungry sounds)
+... and so on for all 8 categories
+
+
+STEP 5: Train the model
+------------------------
+python scripts/train_cry_model.py --data_path data/audio
+
+
+That's it! You're ready to go!
